@@ -22,7 +22,7 @@ jobs:
     outputs:
       workers: ${{ steps.list.outputs.workers }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - id: list
         shell: bash
         run: |
@@ -44,7 +44,7 @@ jobs:
       matrix:
         worker: ${{ fromJSON(needs.discover.outputs.workers) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -70,7 +70,7 @@ jobs:
       matrix:
         worker: ${{ fromJSON(needs.discover.outputs.workers) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: docker/setup-buildx-action@v3
       - name: Log in to GHCR
         if: github.event_name != 'pull_request'
