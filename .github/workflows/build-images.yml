@@ -100,13 +100,3 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.worker }}
           cache-to: type=gha,scope=${{ matrix.worker }},mode=max
-      - name: Ensure GHCR package is public
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GHCR_ADMIN_TOKEN }}
-        run: |
-          gh api --method PATCH \
-            -H "Accept: application/vnd.github+json" \
-            "/orgs/${{ github.repository_owner }}/packages/container/rag-worker-${{ matrix.worker }}/visibility" \
-            -f visibility=public

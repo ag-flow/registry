@@ -111,6 +111,7 @@ Pour ajouter un worker pour un nouveau produit :
 6. Ajouter le service dans `docker-compose.dev.yml` si besoin
 7. Le workflow CI (`.github/workflows/build-images.yml`) découvre automatiquement tout nouveau `img/*/Dockerfile`
 8. **Documenter la nouvelle image dans `README.md`** — ajouter une ligne dans le tableau « Workers disponibles » (nom, image GHCR, source) et mettre à jour l'arbre de la section « Structure » si la forme du worker le justifie.
+9. **Après le premier push sur `main`**, flipper la visibilité du package GHCR en `Public` à la main : https://github.com/orgs/ag-flow/packages/container/rag-worker-{product}/settings → Danger Zone → Change visibility → Public. GitHub ne fournit pas d'API REST pour automatiser ce flip ; c'est un coup une fois par nouveau worker. Sans ça, `docker pull ghcr.io/ag-flow/rag-worker-{product}:latest` échoue en 401 depuis une machine non authentifiée.
 
 ## Commandes
 
